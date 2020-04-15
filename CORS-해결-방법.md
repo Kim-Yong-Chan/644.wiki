@@ -31,6 +31,7 @@
 	-  **Access-Control-Allow-Headers**
 	    -   `preflight`요청에 대한 대한 응답으로 실제 요청 시 사용할 수 있는 HTTP 헤더를 나타낸다.
 <br>
+
 ***
 
 ## 해결 방법
