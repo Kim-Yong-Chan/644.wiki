@@ -32,10 +32,10 @@
 	    -   `preflight`요청에 대한 대한 응답으로 실제 요청 시 사용할 수 있는 HTTP 헤더를 나타낸다.
 
 - preflight요청을 하지 않는 경우 (Simple Request인 경우)
-	- method기 `GET`, `HEAD`, `POST` 인 경우
-        - 커스텀 헤더(`Accept, Accept-Language`, `Content-Language`, `Content-Type`,`DPR`, `Downlink`, `Save-Data`, `Viewport-Width`, `Width` 외의 헤더)가 전송되지 않는 경우
-        - `post`의 경우 `Content-Type header`가 `application/x-www-form-urlencoded`  `multipart/form-data` `text/plain`인경우
-        - 위 세가지를 모두 만족하면 Simple Request를 한다.
+	- method가 `GET`, `HEAD`, `POST` 인 경우
+	- 커스텀 헤더(`Accept, Accept-Language`, `Content-Language`, `Content-Type`,`DPR`, `Downlink`, `Save-Data`, `Viewport-Width`, `Width` 외의 헤더)가 전송되지 않는 경우
+	- `post`의 경우 `Content-Type header`가 `application/x-www-form-urlencoded`  `multipart/form-data` `text/plain`인경우
+	- 위 세가지를 모두 만족하면 Simple Request를 한다.
 <br>
 
 ***
