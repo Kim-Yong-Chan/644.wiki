@@ -1,6 +1,6 @@
 # CORS(교차 출처 리소스 공유 표준)
 - Cross-Origin Resource Sharing(CORS)은 추가적인 HTTP header를 사용해서 애플리케이션이 다른 origin의 리소스에 접근할 수 있도록 하는 메커니즘을 말한다.
-- Origin은 최초 자원이 서비스된 출처로 동일한 출처가 아니여도 다른 출처에서의 자원을 요청하여 쓸 수 있게 허용하는 구조를 뜻한다. 
+- Origin은 최초 자원이 서비스된 출처를 의미한다. 즉 CORS는 동일한 출처가 아니여도 다른 출처에서의 자원을 요청하여 쓸 수 있게 허용하는 구조를 뜻한다. 
 - 하지만 다른 origin에서 내 리소스에 함부로 접근하지 못하게 하기 위해 사용되기도 한다.
 - 서버 데이터에 부작용을 일으킬 수 있는 HTTP 요청 메서드([`GET`]을 제외한 HTTP 메서드)에 대해, CORS 명세는 브라우저가 요청을 [`OPTIONS`] 메서드로 "프리플라이트"(preflight, 사전 전달)하여 지원하는 메서드를 요청하고, 서버의 "허가"가 떨어지면 실제 요청을 보내도록 요구하고 있다.
 - 스프링 부트에서는 @CrossOrigin 어노테이션 혹은 WebConfig를 통해 CORS를 적용하는 방법을 제공 하고 있다.
@@ -30,6 +30,12 @@
 	    -   `preflight`요청에 대한 대한 응답으로 허용되는 메서드들을 나타낸다.
 	-  **Access-Control-Allow-Headers**
 	    -   `preflight`요청에 대한 대한 응답으로 실제 요청 시 사용할 수 있는 HTTP 헤더를 나타낸다.
+
+- preflight요청을 하지 않는 경우 (Simple Request인 경우)
+	- method기 `GET`, `HEAD`, `POST` 인 경우
+        - 커스텀 헤더(`Accept, Accept-Language`, `Content-Language`, `Content-Type`,`DPR`, `Downlink`, `Save-Data`, `Viewport-Width`, `Width` 외의 헤더)가 전송되지 않는 경우
+        - `post`의 경우 `Content-Type header`가 `application/x-www-form-urlencoded`  `multipart/form-data` `text/plain`인경우
+        - 위 세가지를 모두 만족하면 Simple Request를 한다.
 <br>
 
 ***
@@ -85,6 +91,7 @@
 	>		}  
 	>}
 		- 해결 되었다.
+                - context-type이 application/json인 경우 "Access-Control-Allow-Headers"에 Content-Type을 추가하여 처리해주어야 한다.
   
   <br>
  ***
@@ -92,10 +99,11 @@
  ### 출처 및 참고
 
  - cors
-	- [출처](https://hannut91.github.io/blogs/infra/cors)
-	- [출처](https://engkimbs.tistory.com/781)
+	- [헤더의 역할](https://hannut91.github.io/blogs/infra/cors)
+        - [simple request와 preflight request](https://homoefficio.github.io/2015/07/21/Cross-Origin-Resource-Sharing/)
+        - [MDN web docs](https://hannut91.github.io/blogs/infra/cors)
 - 해결 방법
-	- [출처](https://engkimbs.tistory.com/781)  
+	- [CrossOrigin](https://engkimbs.tistory.com/781)  
 - `Filter` vs `Interceptor`
 	- [참고](https://supawer0728.github.io/2018/04/04/spring-filter-interceptor/)
  ***
