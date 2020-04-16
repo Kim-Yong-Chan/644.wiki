@@ -91,7 +91,7 @@
 	>		}  
 	>}
 		- 해결 되었다.
-		- context-type이 application/json인 경우 "Access-Control-Allow-Headers"에 Content-Type을 추가하여 처리해주어야 한다.
+		- `context-type`이 `application/json`인 경우 **"Access-Control-Allow-Headers"**에 `Content-Type`을 추가하여 처리해주어야 한다.
   
   <br>
  ***
