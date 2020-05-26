@@ -101,7 +101,7 @@
  - cors
 	- [헤더의 역할](https://hannut91.github.io/blogs/infra/cors)
 	- [simple request와 preflight request](https://homoefficio.github.io/2015/07/21/Cross-Origin-Resource-Sharing/)
-	- [MDN web docs](https://hannut91.github.io/blogs/infra/cors)
+	- [MDN web docs](https://developer.mozilla.org/ko/docs/Web/HTTP/CORS)
 - 해결 방법
 	- [CrossOrigin](https://engkimbs.tistory.com/781)  
 - `Filter` vs `Interceptor`
