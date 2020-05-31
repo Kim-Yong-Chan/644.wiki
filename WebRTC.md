@@ -3,4 +3,5 @@
  - 해결방법 
   * chrome 실핼할 때 옵션을 준다.
   * window : ` start chrome --user-data-dir=./projecttest/only/profile/dir --unsafely-treat-insecure-origin-as-secure="http://origin" `
+***
 [출처](https://www.baeldung.com/webrtc)
